@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-label="Hooded cyber agent"><style>.b{animation:b 1.6s steps(2) infinite}@keyframes b{50%{opacity:.25}}.f{stroke-dasharray:6 8;animation:f 2s linear infinite}@keyframes f{to{stroke-dashoffset:-28}}.s{animation:s 14s linear infinite;transform-box:view-box}@keyframes s{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<g fill="none" stroke="#2bff88" stroke-width="2" stroke-linejoin="round"><path d="M120 22c-52 0-70 44-70 92 0 24-6 38-14 48l38 20h92l38-20c-8-10-14-24-14-48 0-48-18-92-70-92z" fill="#02170a"/>
+<path d="M120 54c-30 0-42 26-42 56 0 32 22 58 42 58s42-26 42-58c0-30-12-56-42-56z" fill="#000"/>
+<path d="M36 162L18 276h204l-18-114-38 20-46 40-46-40z" fill="#02170a"/>
+<path d="M82 96h76l-6 22h-24l-8-8-8 8H88z" fill="#2bff88" fill-opacity=".2"/>
+<path d="M104 142h32M120 222v54" stroke="#17b85f"/><path class="f" d="M56 206l30 24v30M184 206l-30 24v30"/></g>
+<g fill="#d8ffe7"><circle class="b" cx="102" cy="104" r="4"/><circle class="b" cx="138" cy="104" r="4"/></g>
+<g fill="#2bff88" font-family="monospace" font-size="12" text-anchor="middle"><text x="120" y="250">&#9672; 04</text></g></svg>

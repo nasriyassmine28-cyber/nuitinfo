@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Certificate {{ cert.number }} | The Last Archive{% endblock %}
+{% block main %}
+<main class="page-main container certificate-page">
+<div class="certificate-sheet">{{ svg }}</div>
+<div class="certificate-actions">
+  <a class="btn btn-gold" href="/certificate/{{ cert.number }}/download.pdf" download>DOWNLOAD PDF ↓</a>
+  <button type="button" class="btn btn-ghost" data-print>PRINT</button>
+  <button type="button" class="btn btn-ghost" data-share="{{ link }}" data-text="I earned Certified Archive Breaker with 100/100 in The Last Archive 2046.">SHARE ACHIEVEMENT</button>
+  <button type="button" class="btn btn-ghost" data-copy="{{ link }}">COPY VERIFICATION LINK</button>
+  {% if public %}<a class="btn btn-ghost" href="https://www.linkedin.com/sharing/share-offsite/?url={{ link|urlencode }}" target="_blank" rel="noopener noreferrer">POST ON LINKEDIN</a>{% endif %}
+</div>
+<p class="copy-status" role="status"></p>
+<p class="muted verify-note">Verification page: <a class="text-link" href="{{ link }}">{{ link }}</a></p>
+</main>
+{% endblock %}

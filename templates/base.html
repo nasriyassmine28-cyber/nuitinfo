@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000"><meta name="csrf-token" content="{{ csrf_token() }}">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<title>{% block title %}The Last Archive 2046{% endblock %}</title>
+<link rel="stylesheet" href="/assets/css/style.css">
+{% block head %}{% endblock %}
+</head>
+<body data-records="{% for r in records %}{{ 1 if r else 0 }}{% endfor %}" data-score="{{ live_score if live_score is not none else '' }}">
+<div class="noise"></div><div class="glow glow-a"></div><div class="glow glow-b"></div>
+{% block header %}
+<header class="site-header">
+  <a class="logo" href="/index.html"><span class="logo-symbol">◈</span><span>THE LAST <b>ARCHIVE</b><small>HUMANITY'S MEMORY · 2046</small></span></a>
+  <button class="menu-toggle" type="button">☰</button>
+  <nav class="main-nav">
+    {% for key, href, label in [('home','/index.html','HOME'),('museum','/museum.html','THE MUSEUM'),('mission','/mission.html','MISSION'),('about','/about.html','ABOUT'),('leaderboard','/leaderboard.html','LEADERBOARD')] %}
+    <a {% if page == key %}class="active" aria-current="page"{% endif %} href="{{ href }}">{{ label }}</a>{% endfor %}
+    {% if user %}
+    <a {% if page == 'dashboard' %}class="active" aria-current="page"{% endif %} href="/dashboard.html">DASHBOARD</a>
+    <form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="nav-button" type="submit">LOG OUT</button></form>
+    {% else %}
+    <a {% if page == 'login' %}class="active"{% endif %} href="/login">SIGN IN</a>
+    <a {% if page == 'register' %}class="active"{% endif %} href="/register">REGISTER</a>
+    {% endif %}
+  </nav>
+  {% block cta %}<a class="nav-cta" href="/briefing.html">ENTER THE ARCHIVE ↗</a>{% endblock %}
+</header>
+{% endblock %}
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}
+<div class="flashes container" role="status">{% for kind, message in messages %}<p class="flash {{ kind }}">{{ message }}</p>{% endfor %}</div>
+{% endif %}{% endwith %}
+{% block main %}{% endblock %}
+{% block footer %}
+<footer class="site-footer"><a class="logo" href="/index.html"><span class="logo-symbol">◈</span><span>THE LAST <b>ARCHIVE</b><small>CYBER ESCAPE CHALLENGE</small></span></a>{% block footnote %}<span>© 2046 THE MUSEUM OF HUMANITY'S ACHIEVEMENTS</span>{% endblock %}</footer>
+{% endblock %}
+<script src="/assets/js/main.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

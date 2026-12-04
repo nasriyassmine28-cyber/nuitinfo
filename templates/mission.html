@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Mission Control | The Last Archive{% endblock %}
+{% block cta %}<a class="nav-cta" href="/briefing.html">MISSION BRIEFING ↗</a>{% endblock %}
+{% block main %}
+<main class="page-main container game-page">
+<div class="game-top"><div><div class="eyebrow">03 / LIVE OPERATION</div><h1 class="glitch">MISSION <em>CONTROL.</em></h1></div>
+  <div class="game-status"><span class="pulse-dot"></span> SYSTEM ACTIVE <b id="progressLabel">LOADING</b></div></div>
+<div class="scoreboard" aria-live="polite">
+  <div class="score-main"><small>CURRENT SCORE</small><strong><span id="scoreValue">--</span><i>/100</i></strong><span id="scoreDelta" class="score-delta"></span></div>
+  <div><small>WRONG ANSWERS</small><strong id="wrongValue">0</strong></div>
+  <div><small>HINTS USED</small><strong id="hintValue">0</strong></div>
+  <div><small>CERTIFICATE</small><strong id="certValue">--</strong></div>
+</div>
+<progress id="progressFill" class="game-progress" max="10" value="0" aria-label="Levels completed"></progress>
+<div class="game-layout">
+  <aside class="mission-list"><div class="eyebrow">ARCHIVE SECTORS</div><div id="levelList"></div>
+    <div class="agent-note"><img src="/assets/img/robot.svg" alt="AI support robot"><small>AGENT SUPPORT</small><p>Need assistance? Request a hint from the museum's AI assistant. Each hint costs 15 points.</p><span>AI NODE // ONLINE</span></div>
+  </aside>
+  <section class="puzzle-panel corners">
+    <div id="startPanel" class="start-panel hidden"><img src="/assets/img/agent.svg" alt=""><h2>Ready when you are, {{ user.username }}.</h2><p>A new game builds 10 fresh challenges just for you. You start with 100 points.</p><button type="button" class="btn btn-primary" id="startBtn">START NEW GAME ↗</button></div>
+    <div id="donePanel" class="start-panel hidden"><img src="/assets/img/robot.svg" alt=""><h2>Game complete.</h2><p id="doneText"></p><div class="answer-row"><a class="btn btn-primary" id="resultLink" href="/success.html">VIEW RESULT ↗</a><button type="button" class="btn btn-ghost" id="againBtn">PLAY A NEW GAME</button></div></div>
+    <div id="playPanel" class="hidden">
+      <div class="puzzle-header"><div><div class="eyebrow" id="puzzleCategory"></div><h2 id="puzzleTitle"></h2></div><span class="puzzle-tag"><span id="puzzleTier"></span> · PUZZLE <b id="puzzleNumber"></b> / 10</span></div>
+      <p id="puzzleDescription" class="puzzle-description"></p>
+      <div id="puzzleContent" class="puzzle-content"></div>
+      <form class="answer-block" id="answerForm" novalidate><label id="answerLabel" for="puzzleAnswer"></label>
+        <input id="puzzleAnswer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200">
+        <div class="answer-row"><button id="submitAnswer" type="submit" class="btn btn-primary">VERIFY ANSWER ↗</button><button id="requestHint" type="button" class="btn btn-ghost"></button></div>
+        <p class="cost-note">A wrong answer costs 10 points. A hint costs 15.</p></form>
+    </div>
+    <div id="gameFeedback" class="game-feedback" aria-live="assertive"></div>
+    <div id="hintOutput" class="hint-output hidden"></div>
+    <div id="nextMission" class="next-mission hidden"><span id="nextText">LEVEL CLEARED ✓</span><button type="button" class="btn btn-primary" id="continueBtn">NEXT LEVEL ↗</button></div>
+    <div class="abandon-row hidden" id="abandonRow"><button type="button" class="link-button" id="abandonBtn">Abandon this game and start a new one</button></div>
+  </section>
+</div>
+<noscript><p>Mission Control needs JavaScript to run the puzzles.</p></noscript>
+</main>
+{% endblock %}
+{% block footnote %}<span>PROGRESS SAVED TO YOUR ACCOUNT</span>{% endblock %}
+{% block scripts %}<script src="/assets/js/game.js"></script>{% endblock %}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-label="Sentinel robot"><style>.b{animation:b 1.6s steps(2) infinite}@keyframes b{50%{opacity:.25}}.f{stroke-dasharray:6 8;animation:f 2s linear infinite}@keyframes f{to{stroke-dashoffset:-28}}.s{animation:s 14s linear infinite;transform-box:view-box}@keyframes s{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<g fill="none" stroke="#2bff88" stroke-width="2" stroke-linejoin="round"><path d="M120 18v26"/><circle class="b" cx="120" cy="14" r="5" fill="#2bff88"/>
+<path d="M72 44h96l18 22v54l-22 22H76l-22-22V66z" fill="#02170a"/><path d="M54 76H40v36h14M186 76h14v36h-14"/>
+<path d="M70 74h100l-8 32H78z" fill="#000" stroke-width="3"/>
+<path d="M104 142v16h32v-16"/><path d="M58 158h124l16 20-12 74H54l-12-74z" fill="#02170a"/>
+<path d="M42 180l-24 18v50l14 12M198 180l24 18v50l-14 12"/>
+<circle cx="120" cy="206" r="28" fill="#000"/><circle class="f" cx="120" cy="206" r="20"/>
+<path d="M120 193l13 13-13 13-13-13z" fill="#2bff88"/>
+<path d="M70 176h20M150 176h20M70 238h34M136 238h34M100 128h40" stroke="#17b85f"/>
+<path d="M76 252v24M164 252v24"/></g>
+<g fill="#d8ffe7"><rect class="b" x="86" y="84" width="22" height="9"/><rect class="b" x="132" y="84" width="22" height="9"/></g></svg>

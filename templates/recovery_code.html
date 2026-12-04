@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "forms.html" import field %}
+{% set page = "" %}
+{% block title %}Your recovery code | The Last Archive{% endblock %}
+{% block main %}
+<main class="page-main container"><div class="auth-card corners">
+<div class="eyebrow">SAVE THIS NOW</div><h1>Your recovery code</h1>
+<p>This is the only time it is shown. It lets you reset your password if you forget it.</p>
+<output class="recovery-code" id="recoveryCode">{{ code }}</output>
+<div class="answer-row"><button type="button" class="btn btn-ghost" data-copy="{{ code }}">COPY CODE</button><a class="btn btn-primary" href="/dashboard.html">I SAVED IT, CONTINUE ↗</a></div>
+<p class="copy-status" role="status"></p>
+</div></main>
+{% endblock %}

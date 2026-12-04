@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "forms.html" import field %}
+{% set page = "login" %}
+{% block title %}New password | The Last Archive{% endblock %}
+{% block main %}
+<main class="page-main container"><div class="auth-card corners">
+<div class="eyebrow">ACCOUNT RECOVERY</div><h1>Choose a new password</h1>
+<form method="post" novalidate><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{{ field("password","New password",errors,type="password",autocomplete="new-password") }}
+{{ field("confirm_password","Confirm new password",errors,type="password",autocomplete="new-password") }}
+<button class="btn btn-primary btn-wide" type="submit">SAVE PASSWORD ↗</button></form>
+</div></main>
+{% endblock %}

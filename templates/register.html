@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "forms.html" import field %}
+{% set page = "register" %}
+{% block title %}Create account | The Last Archive{% endblock %}
+{% block main %}
+<main class="page-main container"><div class="auth-card corners">
+<div class="eyebrow">NEW AGENT ENROLMENT</div><h1>Create your account</h1>
+{% if errors.form %}<p class="flash error">{{ errors.form }}</p>{% endif %}
+<form method="post" novalidate><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="field-row">
+{{ field("first_name","First name",errors,value=form.get("first_name",""),autocomplete="given-name",hint="Printed on your certificate") }}
+{{ field("last_name","Last name",errors,value=form.get("last_name",""),autocomplete="family-name") }}</div>
+{{ field("username","Username",errors,value=form.get("username",""),autocomplete="username",hint="Shown on the leaderboard") }}
+{{ field("email","Email",errors,type="email",value=form.get("email",""),autocomplete="email") }}
+<div class="field-row">{{ field("password","Password",errors,type="password",autocomplete="new-password",hint="8+ characters with a letter and a number") }}
+{{ field("confirm_password","Confirm password",errors,type="password",autocomplete="new-password") }}</div>
+<button class="btn btn-primary btn-wide" type="submit">CREATE ACCOUNT ↗</button></form>
+<p>Already enrolled? <a class="text-link" href="/login">SIGN IN</a></p>
+</div></main>
+{% endblock %}

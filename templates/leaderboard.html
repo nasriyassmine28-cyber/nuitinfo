@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard | The Last Archive{% endblock %}
+{% block main %}
+<main class="page-main container">
+<div class="page-heading"><div class="eyebrow">TOP AGENTS</div><h1>THE <em>LEADERBOARD.</em></h1><p>Each player's best completed game. Higher score ranks first; ties go to the faster run.</p><img class="heading-bot" src="/assets/img/agent.svg" alt=""></div>
+<section class="panel">{% if rows %}<div class="table-wrap" tabindex="0"><table><thead><tr><th>Rank</th><th>Agent</th><th>Score</th><th>Time</th><th>Finished</th><th>Award</th></tr></thead><tbody>
+{% for r in rows %}<tr {% if user and r.user_id == user.id %}class="me"{% endif %}><td>{{ loop.index }}</td><td>{{ r.username }}{% if user and r.user_id == user.id %} (you){% endif %}</td><td><b>{{ r.score }}</b>/100</td><td>{{ r.seconds|duration }}</td><td>{{ r.finished_at|day }}</td><td>{{ "★ Archive Breaker" if r.certified else "—" }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">No completed games yet. The first place is open.</p>{% endif %}
+<p class="center-cta"><a class="btn btn-primary" href="/mission.html">TAKE ON THE ARCHIVE ↗</a></p></section>
+</main>
+{% endblock %}

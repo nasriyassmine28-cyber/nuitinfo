@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Scanning drone"><style>.b{animation:b 1.6s steps(2) infinite}@keyframes b{50%{opacity:.25}}.f{stroke-dasharray:6 8;animation:f 2s linear infinite}@keyframes f{to{stroke-dashoffset:-28}}.s{animation:s 14s linear infinite;transform-box:view-box}@keyframes s{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<g fill="none" stroke="#2bff88" stroke-width="2" stroke-linejoin="round"><ellipse cx="48" cy="38" rx="34" ry="6"/><ellipse cx="192" cy="38" rx="34" ry="6"/><path d="M48 40v22l40 12M192 40v22l-40 12"/>
+<path d="M88 60h64l18 24-18 26H88L70 84z" fill="#02170a"/><circle cx="120" cy="85" r="15" fill="#000"/>
+<circle class="b" cx="120" cy="85" r="6" fill="#2bff88"/>
+<path d="M104 112L60 170h120l-44-58" fill="#2bff88" fill-opacity=".09" stroke="#0d5a30"/>
+<path class="f" d="M80 146h80M68 160h104"/></g></svg>

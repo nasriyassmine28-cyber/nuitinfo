@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Certificate verification | The Last Archive{% endblock %}
+{% block main %}
+<main class="page-main container certificate-page">
+{% if cert %}<div class="verdict ok"><h2>✓ Authentic certificate</h2><p>{{ cert.full_name }} earned <b>Certified Archive Breaker</b> with 100/100 on {{ date }}. Number {{ cert.number }}.</p></div>
+<div class="certificate-sheet">{{ svg }}</div>
+{% else %}<div class="verdict bad"><h2>Certificate not found</h2><p>This verification link does not match any certificate issued by this archive.</p></div>{% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ "Archive Restored" if complete else "Restoration Incomplete" }} | The Last Archive{% endblock %}
+{% block main %}
+<main class="success-page container">
+<div class="success-mark">{{ "✓" if complete else "!" }}</div>
+<img class="success-bot" src="/assets/img/robot.svg" alt="The sentinel robot">
+<div class="eyebrow">ARCHIVE RESTORATION {{ "COMPLETE" if complete else "INCOMPLETE" }}</div>
+{% if complete %}<h1 class="glitch">THE FUTURE<br><em>IS SAVED.</em></h1><p>You recovered every record. The Museum of Humanity's Achievements is back online. History is safe because you protected it.</p>
+{% else %}<h1>THE FUTURE<br><em>IS WAITING.</em></h1><p>Return to Mission Control to finish the restoration.</p>{% endif %}
+<div class="success-records">{% for label in ["SOLAR ENERGY ARCHIVE","NETWORK INTEGRITY LOG","ORIGINAL DISCOVERY FILE"] %}<div {% if not flags[loop.index0] %}class="pending"{% endif %}><span>0{{ loop.index }}</span> {{ label }} <b>{{ "✓" if flags[loop.index0] else "MISSING" }}</b></div>{% endfor %}</div>
+{% if complete %}
+<div class="final-score"><small>FINAL SCORE</small><strong>{{ result.score }}<i>/100</i></strong><span>{{ result.wrong_count }} wrong answers · {{ result.hint_count }} hints</span></div>
+{% if cert %}<div class="reward"><h2>Certified Archive Breaker</h2><p>A perfect restoration. Your certificate is ready.</p><a class="btn btn-gold" href="/certificate/{{ cert.number }}">VIEW MY CERTIFICATE ↗</a></div>
+{% else %}<p class="reward-locked">The Certified Archive Breaker certificate requires 100/100. Start a new game with fresh challenges and try for a perfect run.</p>{% endif %}
+{% endif %}
+<a class="btn btn-primary" href="/mission.html">{{ "PLAY AGAIN ↻" if complete else "CONTINUE MISSION ↗" }}</a>
+<a class="text-link" href="/dashboard.html">OPEN MY DASHBOARD</a>
+<a class="text-link" href="/index.html">RETURN TO THE MUSEUM HOME</a>
+<small class="success-foot">CYBER AGENT // {{ user.username|upper }} // HUMANITY'S MEMORY // 2046</small>
+</main>
+{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
